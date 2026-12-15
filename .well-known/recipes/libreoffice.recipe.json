@@ -1,0 +1,37 @@
+{
+  "$schema": "https://xt-ml.github.io/shadow-claw/.well-known/schemas/webvm-recipe.v1.schema.json",
+  "schemaVersion": "1.0",
+  "id": "shadow-claw-libreoffice",
+  "version": "1.0.0",
+  "name": "libreoffice",
+  "description": "Minimal X11 LibreOffice GUI appliance on Alpine Linux",
+  "target": {
+    "os": "linux",
+    "distro": "alpine",
+    "arch": ["aarch64", "x86_64"]
+  },
+  "requires": {
+    "display": "x11",
+    "audio": false,
+    "network": {
+      "provision": "packages",
+      "runtime": "none"
+    },
+    "minMemoryMiB": 1024
+  },
+  "repositories": [
+    "https://dl-cdn.alpinelinux.org/alpine/v3.25/main",
+    "https://dl-cdn.alpinelinux.org/alpine/v3.25/community",
+    "@testing https://dl-cdn.alpinelinux.org/alpine/edge/testing"
+  ],
+  "packages": {
+    "apk": ["libreoffice", "font-noto", "python3", "py3-pip"]
+  },
+  "workdir": "/home/user",
+  "check": "command -v libreoffice >/dev/null 2>&1",
+  "entrypoint": ["libreoffice", "--norestore", "--nologo"],
+  "healthcheck": {
+    "type": "x11-window",
+    "timeoutMs": 120000
+  }
+}

@@ -1,33 +1,106 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "site": {
-    "title": "ShadowClaw Template",
-    "description": "Published with ShadowClaw",
-    "themeColor": "#121212",
-    "lang": "en"
+    "title": "LibreOffice",
+    "description": "LibreOffice running in a browser-based ShadowClaw WebVM kiosk.",
+    "themeColor": "#101b17",
+    "lang": "en-US"
   },
   "branding": {
-    "titleText": "ShadowClaw Template",
-    "siteUrl": "https://xt-ml.github.io/shadow-claw-template/",
-    "repoUrl": "https://github.com/xt-ml/shadow-claw-template",
-    "repoLabel": "ShadowClaw Template on GitHub",
+    "titleText": "LibreOffice",
+    "siteUrl": "https://xt-ml.github.io/libreoffice/",
     "faviconPath": "assets/icons/favicon.svg",
     "appleTouchIconPath": "assets/icons/180.png",
     "notFoundPath": "404.html",
-    "logoSlotHtml": "<svg class=\"header-title-logo\" viewBox=\"0 0 32 32\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"32\" height=\"32\" rx=\"8\" fill=\"#111827\"/><path d=\"M16 6 L26 12 L16 18 L6 12 Z\" fill=\"#3b82f6\"/><path d=\"M6 12 L16 18 L16 26 L6 20 Z\" fill=\"#1d4ed8\"/><path d=\"M16 18 L26 12 L26 20 L16 26 Z\" fill=\"#1e40af\"/></svg>"
+    "logoSlotHtml": "<svg class=\"header-title-logo\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"#e3e3e3\"><path d=\"M14,22V18.93l5.53-5.5q0.22-0.22 0.5-0.32T20.58,13q0.3,0 0.57,0.11q0.27,0.11 0.5,0.34l0.93,0.93q0.2,0.22 0.31,0.5T23,15.43t-0.1,0.56T22.58,16.5L17.08,22H14Zm7.5-6.58L20.58,14.5l0.92,0.92Zm-6,5.08h0.95l3.03-3.05l-0.45-0.47l-0.48-0.45L15.5,19.55V20.5ZM6,22q-0.82,0-1.41-0.59T4,20V4Q4,3.17 4.59,2.59T6,2h8l6,6v3H18V9H13V4H6V20h6v2H6Zm7-10Zm6.03,4.98l-0.48-0.45l0.93,0.93l-0.45-0.47Z\"/></svg>"
   },
   "pwa": {
-    "manifestPath": "manifest.json"
+    "id": "/libreoffice/",
+    "scope": "/libreoffice/",
+    "name": "LibreOffice",
+    "shortName": "LibreOffice",
+    "startUrl": "/libreoffice/",
+    "manifestPath": "manifest.json",
+    "backgroundColor": "#101b17",
+    "themeColor": "#101b17",
+    "screenshots": []
   },
+  "theme": {
+    "stylesheet": "pages/main/theme.css"
+  },
+  "sitemapPath": "sitemap.xml",
   "assets": ["assets"],
-  "sidebar": {
-    "pagesHidden": false,
-    "chatHidden": false,
-    "tasksHidden": false,
-    "filesHidden": false,
-    "defaultPage": "pages"
-  },
   "settings": {
-    "defaultToolsProfile": "__builtin_default"
+    "assistantName": "LibreOffice",
+    "defaultToolsProfile": "none"
+  },
+  "enabledTools": [
+    "vm_status",
+    "x11_list_windows",
+    "x11_wait_for_window",
+    "x11_screenshot",
+    "x11_interact",
+    "terminal_read",
+    "terminal_send"
+  ],
+  "pages": {
+    "sortOrder": "asc",
+    "defaultPinnedPage": "/pages/main/index.html"
+  },
+  "webvm": {
+    "enabled": true,
+    "mode": "kiosk",
+    "policy": "enforce",
+    "runtime": {
+      "engine": "unkernel",
+      "bootMode": "eager",
+      "memoryMiB": "auto",
+      "offlineCache": "auto"
+    },
+    "storage": {
+      "dataDiskMode": "persistent",
+      "diskNamespace": "libreoffice",
+      "workspaceSync": "off"
+    },
+    "network": {
+      "provision": {
+        "internetAccess": true,
+        "netMode": "packages"
+      },
+      "runtime": {
+        "internetAccess": false,
+        "netMode": "off"
+      }
+    },
+    "display": {
+      "x11": true,
+      "x11Transport": "tcp",
+      "x11Backdrop": false,
+      "keyboard": {
+        "virtualKeyboard": "auto",
+        "showToggleButton": "auto",
+        "showToolbar": "auto"
+      }
+    },
+    "audio": {
+      "enabled": true
+    },
+    "kiosk": {
+      "surface": "x11",
+      "chrome": "frameless",
+      "titlebar": {
+        "mode": "hidden",
+        "autoHide": true,
+        "autoHideDelayMs": 3000,
+        "revealOn": "click",
+        "buttons": ["keyboard", "audio", "maximize", "fullscreen", "exit"]
+      },
+      "readyWhen": "x11-window",
+      "loadingTitle": "Starting LibreOffice",
+      "loadingSubtitle": "Preparing LibreOffice in your browser. The first start may take several minutes.",
+      "allowExit": true,
+      "exposeWebMcp": true
+    },
+    "recipes": ["./.well-known/recipes/libreoffice.recipe.json"]
   }
 }
