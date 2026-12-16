@@ -100,7 +100,7 @@
       },
       "readyWhen": "x11-window",
       "loadingTitle": "Starting LibreOffice",
-      "loadingSubtitle": "Preparing LibreOffice in your browser. The first start may take several minutes.",
+      "loadingSubtitle": "Preparing LibreOffice. The first start may take several minutes.",
       "allowExit": true,
       "exposeWebMcp": true
     },
